@@ -42,8 +42,11 @@ name popularity. Our analysis is limited to the years 1880 - 2019 since the SSA 
 ## Repository Structure
 ```
 .
+```text
 ├── 01_create_name_ngram_rdd.ipynb
+├── 04_top_100_names_by_year.ipynb
 ├── BigQueryFiltering.sql
 ├── README.md
 └── requirements.txt
+```
 ```

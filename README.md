@@ -62,6 +62,7 @@ name popularity. Our analysis is limited to the years 1880 - 2019 since the SSA 
 ├── 02_eda_harry_potter_names.ipynb
 ├── 03_eda_popular_names_books.ipynb
 ├── 04_top_100_names_by_year.ipynb
-├── requirements.txt
-└── README.md
+├── BigQueryFiltering.sql
+├── README.md
+└── requirements.txt
 ```

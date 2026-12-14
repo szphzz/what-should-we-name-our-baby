@@ -1,3 +1,8 @@
+-- Data preparation for the Spark/RDD stage (HW2).
+-- Developed with AI assistance (Claude); dataset selection, the 1880 year
+-- floor, the filter-in-BigQuery approach, and all row-count verification
+-- were decided and run by the team.
+
 -- 1. External table over all yearly SSA files in the bucket.
 
 CREATE OR REPLACE EXTERNAL TABLE `dsai694.baby_names.ssa_raw` (

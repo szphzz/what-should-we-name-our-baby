@@ -29,6 +29,22 @@ and year to discover patterns. Our analysis will focus on the most popular baby 
 those names appear in books, and then determine whether changes in book name usage are connected to changes in baby
 name popularity. Our analysis is limited to the years 1880 - 2019 since the SSA dataset starts from 1880 and the N-gram dataset contains data until 2019.
 
+### Prerequisites
+
+- Run on the cluster: What_should_we_name_our_baby Cluster 3, Databricks Runtime 18 LTS, single node, n2-standard-4, 16 GB RAM, 4 cores
+- GCP service account credentials need to be set as environment variables on the
+  cluster
+- Install the packages in `requirements.txt` on Databricks workspace
+
+### Notebooks (run consecutively from 1 to 4)
+
+| Order | Notebook | What it does |
+|---|---|---|
+| 1 | `01_create_name_ngram_rdd.ipynb` | Loads the raw data from GCS, pre-processes it into RDDs, and saves the data to `gs://what-should-we-name-our-baby/processed/name_rdd`. If successfully ran, once time is enough, data is stored to bucket.|
+| 2 | `02_eda_harry_potter_names.ipynb` | Finds if Harry Potter character names is more common before, during the book and movie releases, and after. Normalizes each name per 100,000 births, plotted verses time and averages by release period. |
+| 3 | `03_eda_popular_names_books.ipynb` | Finds if popular baby names start being used more in books. Finds the year a name first became the annual top 10, compares birth rate and book frequency over the 5 years before and after that year. |
+| 4 | `04_top_100_names_by_year.ipynb` | Plot the top 100 baby names per year, number of books that each top 100 name has, whether names that appear in books become more popular as baby names over time. |
+
 
 ## Data Sources
 
@@ -52,10 +68,3 @@ The N-gram dataset that had about 50M terms was filtered in Bigquery BEFORE the 
 ├── 04_top_100_names_by_year.ipynb # EDA: top 100 baby names per year
 ├── README.md
 └── requirements.txt
-
-## Run Order
-1. `BigQueryFiltering.sql` — data prep in BigQuery, exports filtered n-grams to GCS
-2. `01_create_name_ngram_rdd.ipynb` — build the two RDDs from GCS
-3. `02_eda_harry_potter_names.ipynb` — EDA
-4. `03_eda_popular_names_books.ipynb` — EDA
-5. `04_top_100_names_by_year.ipynb` — EDA

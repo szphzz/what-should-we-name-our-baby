@@ -36,14 +36,15 @@ name popularity. Our analysis is limited to the years 1880 - 2019 since the SSA 
   cluster
 - Install the packages in `requirements.txt` on Databricks workspace
 
-### Notebooks (run consecutively from 1 to 4)
+### Notebooks (run consecutively from 1 to 5)
 
 | Order | Notebook | What it does |
 |---|---|---|
 | 1 | `01_create_name_ngram_rdd.ipynb` | Loads the raw data from GCS, pre-processes it into RDDs, and saves the data to `gs://what-should-we-name-our-baby/processed/name_rdd`. If successfully ran, once time is enough, data is stored to bucket.|
 | 2 | `02_eda_harry_potter_names.ipynb` | Finds if Harry Potter character names is more common before, during the book and movie releases, and after. Normalizes each name per 100,000 births, plotted verses time and averages by release period. |
 | 3 | `03_eda_popular_names_books.ipynb` | Finds if popular baby names start being used more in books. Finds the year a name first became the annual top 10, compares birth rate and book frequency over the 5 years before and after that year. |
-| 4 | `04_top_100_names_by_year.ipynb` | Plot the top 100 baby names per year, number of books that each top 100 name has, whether names that appear in books become more popular as baby names over time. |
+| 4 | `04_top_100_names_by_year.ipynb` | Plot the top 100 baby names per year. |
+| 5 | `05_top_names_in_books.ipynb` | Plots the number of books that each top 100 baby name has. |
 
 
 ## Data Sources
@@ -61,11 +62,12 @@ The N-gram dataset that had about 50M terms was filtered in Bigquery BEFORE the 
 ## Repository Structure
 ```
 .
-├── BigQueryFiltering.sql # BigQuery: filter/flatten n-grams, export to GCS (data prep)
-├── 01_create_name_ngram_rdd.ipynb # Load data from GCS, build the two RDDs, save to GCS
-├── 02_eda_harry_potter_names.ipynb # EDA: did Harry Potter character names rise during the releases?
-├── 03_eda_popular_names_books.ipynb # EDA: do popular baby names appear more in books?
-├── 04_top_100_names_by_year.ipynb # EDA: top 100 baby names per year
+├── 01_create_name_ngram_rdd.ipynb
+├── 02_eda_harry_potter_names.ipynb
+├── 03_eda_popular_names_books.ipynb
+├── 04_top_100_names_by_year.ipynb
+├── 05_top_names_in_books.ipynb
+├── BigQueryFiltering.sql
 ├── README.md
 └── requirements.txt
 ```

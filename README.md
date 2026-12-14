@@ -67,4 +67,4 @@ The N-gram dataset that had about 50M terms was filtered in Bigquery BEFORE the 
 ├── 03_eda_popular_names_books.ipynb # EDA: do popular baby names appear more in books?
 ├── 04_top_100_names_by_year.ipynb # EDA: top 100 baby names per year
 ├── README.md
-└── requirements.txt``` ````
+└── requirements.txt```
